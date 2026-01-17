@@ -134,12 +134,16 @@ public class CartController {
             return ResponseEntity.badRequest().body("Your cart is empty!");
         }
 
+        double calculatedTotal = cartItems.stream()
+                .mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity())
+                .sum();
+
         Order order = new Order();
         order.setUser(user);
         order.setFullName(request.getFullName());
         order.setAddress(request.getAddress());
         order.setPhoneNumber(request.getPhoneNumber());
-        order.setTotalAmount(request.getTotalAmount());
+        order.setTotalAmount(calculatedTotal);
 
         List<String> details = new ArrayList<>();
 

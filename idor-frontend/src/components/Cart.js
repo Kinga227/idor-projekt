@@ -91,7 +91,7 @@ const Cart = () => {
 
   const totalSum = cartItems.reduce(
     (sum, i) => sum + i.product.price * i.quantity,
-    0
+    0,
   );
 
   const handleOrder = async (e) => {
@@ -99,8 +99,9 @@ const Cart = () => {
     if (!validate()) return;
     try {
       await api.post("/cart/checkout", {
-        ...shippingData,
-        totalAmount: totalSum,
+        fullName: shippingData.fullName,
+        address: shippingData.address,
+        phoneNumber: shippingData.phoneNumber,
       });
       setStatusMsg({ text: "Order placed!", severity: "success" });
       setTimeout(() => navigate("/orders"), 1500);

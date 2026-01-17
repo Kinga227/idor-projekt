@@ -18,6 +18,4 @@ public class OrderRequest {
     @NotBlank(message = "Phone number is required!")
     @Pattern(regexp = "^(\\+?[0-9]{7,15})$", message = "Invalid phone number format!")
     private String phoneNumber;
-
-    private Double totalAmount;
 }
